@@ -51,58 +51,46 @@
     ansible.builtin.command: mv target/shipping-1.0.jar shipping.jar
     args:
       chdir: /app
+
   - name: creating shipping_services
     ansible.builtin.template:
         src: shipping.service.j2
         dest: /etc/systemd/system/shipping.service  
 
   - name: Install PyMySQL
-    ansible.builtin.pip:
-          name: PyMySQL
-          executable: pip3
+    pip:
+      name: PyMySQL
+      executable: pip3
 
-  - name: Remove_existing_database
-    community.mysql.mysql_db:
-          name: cities
-          state: absent
-          login_host: "{{ MYSQL_HOST }}"
-          login_user: root
-          login_password: "RoboShop@1"
+  # - name: Remove_existing_database
+  #   community.mysql.mysql_db:
+  #         name: all
+  #         state: absent
+  #         login_host: "{{ MYSQL_HOST }}"
+  #         login_user: root
+  #         login_password: "RoboShop@1"
 
-  - name: Create data_base
-    ansible.mysql.mysql_db:
-        name: cities
-        state: present
-        login_host: "{{ MYSQL_HOST }}"
-        login_user: root
-        login_password: "RoboShop@1"
+  # - name: Create data_base
+  #   ansible.mysql.mysql_db:
+  #       name: all
+  #       state: present
+  #       login_host: "{{ MYSQL_HOST }}"
+  #       login_user: root
+  #       login_password: "RoboShop@1"
 
   - name: Load schema
     ansible.mysql.mysql_db:
         name: all
         state: import
-        target: /app/db/schema.sql
+        target: "{{item}}"
         login_host: "{{ MYSQL_HOST }}"
         login_user: root
         login_password: "RoboShop@1"
+    loop:
+    - /app/db/app-user.sql
+    - /app/db/master-data.sql
+    - /app/db/schema.sql
 
-  - name: Load app user
-    ansible.mysql.mysql_db:
-        name: all
-        state: import
-        target: /app/db/app-user.sql
-        login_host: "{{ MYSQL_HOST }}"
-        login_user: root
-        login_password: "RoboShop@1"
-
-  - name: Load master data
-    ansible.mysql.mysql_db:
-        name: all
-        state: import
-        target: /app/db/master-data.sql
-        login_host: "{{ MYSQL_HOST }}"
-        login_user: root
-        login_password: "RoboShop@1"                
   - name: Reload systemd daemon to pick up new or changed unit files
     ansible.builtin.systemd_service:
       daemon_reload: true  
