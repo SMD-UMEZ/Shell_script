@@ -79,7 +79,7 @@
 
   - name: Load schema
     ansible.mysql.mysql_db:
-        name: cities
+        name: all
         state: import
         target: /app/db/schema.sql
         login_host: "{{ MYSQL_HOST }}"
@@ -88,7 +88,7 @@
 
   - name: Load app user
     ansible.mysql.mysql_db:
-        name: cities
+        name: all
         state: import
         target: /app/db/app-user.sql
         login_host: "{{ MYSQL_HOST }}"
@@ -97,7 +97,7 @@
 
   - name: Load master data
     ansible.mysql.mysql_db:
-        name: cities
+        name: all
         state: import
         target: /app/db/master-data.sql
         login_host: "{{ MYSQL_HOST }}"
