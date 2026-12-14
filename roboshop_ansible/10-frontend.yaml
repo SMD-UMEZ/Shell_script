@@ -17,9 +17,9 @@
       url: https://roboshop-artifacts.s3.amazonaws.com/frontend-v3.zip
       dest: /tmp/frontend.zip      
   - name: Unzip shipping application
-    ansible.builtin.unarchive:
+    unarchive:
       src: /tmp/frontend.zip
-      dest: /usr/share/nginx/html
+      dest: /usr/share/nginx/html/
       remote_src: yes    
   - name: creating frontend_conf
     ansible.builtin.template:
