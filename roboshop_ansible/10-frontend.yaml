@@ -15,7 +15,12 @@
   - name: removing existing code_ZIP
     file:
       path: /tmp/frontend.zip
-      state: absent    
+      state: absent  
+  - name: Removing frontend_conf
+    file:
+        state: absent
+        path: /etc/nginx/nginx.conf  
+            
   - name: Clone application repository
     get_url:
       url: https://roboshop-artifacts.s3.amazonaws.com/frontend-v3.zip
