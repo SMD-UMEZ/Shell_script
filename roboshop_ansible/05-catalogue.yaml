@@ -10,7 +10,7 @@
       state: present
 
   - name: Create roboshop system user
-    ansible.builtin.user:
+    user:
       name: roboshop
       system: yes
       home: /app
@@ -71,11 +71,11 @@
     tags:
     - mongodb
 
-  - name: printing catalogue ouput 
-    debug:
-      msg: "{{catalogue_output}} " 
-    tags:
-    - mongodb 
+  # - name: printing catalogue ouput 
+  #   debug:
+  #     msg: "{{catalogue_output}} " 
+  #   tags:
+  #   - mongodb 
 
   - name: load catalogue_schema
     shell: mongosh --host "{{ MONGODB_HOST }}" </app/db/master-data.js
@@ -89,7 +89,7 @@
       daemon_reload: true  
     tags:
     - mongodb  
-    
+
   - name: staring and enabling services
     service:
       name: catalogue
