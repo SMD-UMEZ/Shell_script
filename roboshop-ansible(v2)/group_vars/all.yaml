@@ -1,0 +1,11 @@
+ansible_user: ec2-user
+ansible_password: DevOps321
+MONGODB_HOST: mongodb.mylab.sbs
+REDIS_HOST: redis.mylab.sbs
+CATALOGUE_HOST: catalogue.mylab.sbs
+CART_HOST: cart.mylab.sbs
+MYSQL_HOST: mysql.mylab.sbs
+USER_HOST: user.mylab.sbs
+RABBITMQ_HOST: rabbitmq.mylab.sbs
+PAYMENT_HOST: payment.mylab.sbs
+SHIPPING_HOST: shipping.mylab.sbs
