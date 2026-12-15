@@ -12,7 +12,7 @@
   - name: systemd
     import_role:
      name: common 
-     tasks_from: systemd_setup
+     tasks_from: systemd_setup.yaml
     
   - name: staring and enabling services
     service:
