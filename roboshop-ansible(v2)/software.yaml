@@ -1,5 +1,5 @@
-- name: configuring "{{component}}" server
-  hosts: "{{component}}"
+- name: configuring {{ component }} server
+  hosts: "{{ component }}"
   become: yes
   roles:
-  - "{{ component }}"
+    - "{{ component }}"  
