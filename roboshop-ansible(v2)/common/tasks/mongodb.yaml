@@ -1,9 +1,0 @@
-- name: copying mongodb repo
-  copy:
-    src: mongo.repo
-    dest: /etc/yum.repos.d/mongo.repo
-
-- name: Installing_mongodb
-  package:
-    name: mongodb-mongosh
-    state: present

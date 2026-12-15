@@ -7,10 +7,15 @@
     name: common
     tasks_from: nodejs  
 
-- name: mongodb
-  import_role:
-    name: common
-    tasks_from: mongodb       
+- name: copying mongodb repo
+  copy:
+    src: mongo.repo
+    dest: /etc/yum.repos.d/mongo.repo
+
+- name: Installing_mongodb
+  package:
+    name: mongodb-mongosh
+    state: present       
 
 - name: Check catalogue schema exist or not
   shell: mongosh --host "{{ MONGODB_HOST }}" --eval 'db.getMongo().getDBNames().indexOf("catalogue")'
