@@ -1,4 +1,4 @@
-- name: Configuring rabbitmq server
+- name: Configuring rabbitmq_server
   hosts: "{{component}}"
   become: yes
   tasks:
