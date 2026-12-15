@@ -1,6 +1,0 @@
-- name: Configuring the "{{component}}" server
-  hosts: "{{component}}"
-  become: yes
-  roles:
-  - "{{component}}"
-  
