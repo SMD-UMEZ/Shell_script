@@ -1,0 +1,4 @@
+- name: printing the common file
+  hosts: catalogue
+  roles:
+  - common

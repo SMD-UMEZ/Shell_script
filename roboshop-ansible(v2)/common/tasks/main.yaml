@@ -1,0 +1,3 @@
+- name: Demo on common yaml file
+  debug:
+    msg: "Assalamualaikum janaab!!!!"
