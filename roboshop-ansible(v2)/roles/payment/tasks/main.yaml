@@ -1,7 +1,3 @@
-- name: Configuring payment server
-  hosts: payment
-  become: yes
-  tasks:
   - name: Installing python3
     package:
       name:
@@ -13,7 +9,7 @@
     import_role:
       name: common
       tasks_from: app_setup
-      
+
   - name: Install project dependencies
     pip:
       requirements: requirements.txt

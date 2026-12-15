@@ -1,0 +1,34 @@
+  - name: enabling nginx 24
+    command: dnf module enable nginx:1.24 -y
+  - name: Installing nginx
+    package: 
+      name: nginx
+      state: present
+  - name: removing existing code
+    file:
+      path: /usr/share/nginx/html/*
+      state: absent
+  - name: removing existing code_ZIP
+    file:
+      path: /tmp/frontend.zip
+      state: absent  
+  - name: Removing frontend_conf
+    file:
+        state: absent
+        path: /etc/nginx/nginx.conf  
+            
+  - name: Clone application repository
+    get_url:
+      url: https://roboshop-artifacts.s3.amazonaws.com/frontend-v3.zip
+      dest: /tmp/frontend.zip      
+  - name: Unzip shipping application
+    unarchive:
+      src: /tmp/frontend.zip
+      dest: /usr/share/nginx/html/
+      remote_src: yes    
+  - name: creating frontend_conf
+    template:
+        src: nginx.conf.j2
+        dest: /etc/nginx/nginx.conf
+
+  notify: restarting and enabling         

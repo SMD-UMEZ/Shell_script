@@ -1,8 +1,3 @@
-- name: Configuring user server
-  hosts: user
-  become: yes
-  tasks:
-
   - name: app_setup
     import_role:
       name: common

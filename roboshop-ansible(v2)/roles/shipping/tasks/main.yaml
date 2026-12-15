@@ -1,0 +1,71 @@
+  - name: Installing maven & python & mysql
+    package:
+      name: "{{item}}"
+      state: present
+    loop:
+    - python3-pip
+    - maven
+    - mysql 
+  - name: app_setup
+    import_role:
+      name: common
+      tasks_from: app_setup
+
+  - name: Build shipping application
+    ansible.builtin.command: mvn clean package
+    args:
+      chdir: /app
+
+  - name: Rename shipping jar file
+    ansible.builtin.command: mv target/shipping-1.0.jar shipping.jar
+    args:
+      chdir: /app
+
+  - name: systemd_file
+    import_role:
+      name: common
+      tasks_from: systemd_setup 
+
+  - name: Install PyMySQL
+    pip:
+      name: PyMySQL
+      executable: pip3
+
+  # - name: Remove_existing_database
+  #   community.mysql.mysql_db:
+  #         name: all
+  #         state: absent
+  #         login_host: "{{ MYSQL_HOST }}"
+  #         login_user: root
+  #         login_password: "RoboShop@1"
+
+  # - name: Create data_base
+  #   ansible.mysql.mysql_db:
+  #       name: all
+  #       state: present
+  #       login_host: "{{ MYSQL_HOST }}"
+  #       login_user: root
+  #       login_password: "RoboShop@1"
+
+  - name: Load schema
+    ansible.mysql.mysql_db:
+        name: all
+        state: import
+        target: "{{item}}"
+        login_host: "{{ MYSQL_HOST }}"
+        login_user: "{{mysql_root_user_name}}"
+        login_password: "{{mysql_root_user_password}}"
+    loop:
+    - /app/db/app-user.sql
+    - /app/db/master-data.sql
+    - /app/db/schema.sql
+
+  - name: Reload systemd daemon to pick up new or changed unit files
+    ansible.builtin.systemd_service:
+      daemon_reload: true  
+  - name: staring and enabling services
+    service:
+      name: shipping
+      state: restarted
+      enabled: yes       
+      
