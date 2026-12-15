@@ -1,11 +1,11 @@
 - name: Configuring rabbitmq server
-  hosts: rabbitmq
+  hosts: "{{component}}"
   become: yes
   tasks:
   - name: copying rabbitmq repo
     copy:
-      src: rabbitmq.repo
-      dest: /etc/yum.repos.d/rabbitmq.repo
+      src: "{{component}}.repo"
+      dest: /etc/yum.repos.d/{{component}}.repo
 
   - name: Installing_rabbitMQ
     package:
@@ -20,8 +20,8 @@
       
   - name:  creating user and password
     community.rabbitmq.rabbitmq_user:
-      user: roboshop
-      password: roboshop123
+      user: "{{Rabbitmq_system_user_name}}"
+      password: "{{Rabbitmq_system_user_password}}"
       permissions:
         - vhost: /
           configure_priv: .*
