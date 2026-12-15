@@ -1,11 +1,7 @@
-- name: Configuring rabbitmq_server
-  hosts: "{{component}}"
-  become: yes
-  tasks:
   - name: copying rabbitmq repo
     copy:
-      src: "{{component}}.repo"
-      dest: /etc/yum.repos.d/{{component}}.repo
+      src: rabbitmq.repo
+      dest: /etc/yum.repos.d/rabbitmq.repo
 
   - name: Installing_rabbitMQ
     package:
