@@ -1,0 +1,10 @@
+- name: enabling NodeJS
+  command: dnf module enable nodejs:20 -y
+- name: Installing NodeJS
+  package:
+    name: nodejs
+    state: present
+- name: Install project dependencies
+  ansible.builtin.command: npm install
+  args:
+    chdir: /app    

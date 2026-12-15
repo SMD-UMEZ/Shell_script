@@ -1,0 +1,35 @@
+- name: Create roboshop system user
+  user:
+    name: roboshop
+    system: yes
+    home: /app
+    shell: /sbin/nologin
+    comment: "roboshop system user"
+    create_home: no
+    state: present
+
+- name: removing app directory
+  file:
+    path: /app
+    state: absent
+
+- name: removing zip file
+  file:
+    path: /tmp/"{{component}}".zip
+    state: absent  
+
+- name: creating app directory
+  file:
+    path: /app
+    state: directory
+
+- name: Clone application repository
+  get_url:
+    url: https://roboshop-artifacts.s3.amazonaws.com/"{{component}}"-v3.zip
+    dest: /tmp/"{{component}}".zip
+
+- name: Unzip "{{component}}" application
+  ansible.builtin.unarchive:
+    src: /tmp/"{{component}}".zip
+    dest: /app
+    remote_src: yes
