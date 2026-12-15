@@ -1,17 +1,16 @@
 - name: creating app setup
   import_role:
     name: common
-    tasks_from: app_setup.yaml
-
+    tasks_from: app_setup
 - name: nodejs
   import_role:
     name: common
-    tasks_from: nodejs.yaml   
+    tasks_from: nodejs  
 
 - name: mongodb
   import_role:
     name: common
-    tasks_from: mongodb.yaml       
+    tasks_from: mongodb       
 
 - name: Check catalogue schema exist or not
   shell: mongosh --host "{{ MONGODB_HOST }}" --eval 'db.getMongo().getDBNames().indexOf("catalogue")'
@@ -32,7 +31,7 @@
 - name: systemd_setup
   import_role:
     name: common
-    tasks_from: systemd-setup.yaml
+    tasks_from: systemd-setup
 
 - name: staring and enabling services
   service:
