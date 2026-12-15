@@ -38,7 +38,9 @@
 
 - name: staring and enabling services
   service:
-    name: catalogue
+    name: "{{ component }}"
     state: restarted
     enabled: yes 
+  tags:
+  - cat  
          
