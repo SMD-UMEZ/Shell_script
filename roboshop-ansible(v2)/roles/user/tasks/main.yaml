@@ -1,0 +1,28 @@
+- name: Configuring user server
+  hosts: user
+  become: yes
+  tasks:
+
+  - name: app_setup
+    import_role:
+      name: common
+      tasks_from: app_setup
+
+
+  - name: nodejs
+    import_role:
+      name: common
+      tasks_from: nodejs
+
+  - name: systemd_setup
+    import_role:
+     name: common 
+     tasks_from: systemd_setup
+    
+  - name: staring and enabling services
+    service:
+      name: user
+      state: restarted
+      enabled: yes       
+
+             
