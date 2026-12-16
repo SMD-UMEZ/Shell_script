@@ -1,0 +1,15 @@
+- name: printing msg-1
+  debug:
+    msg: "Hi everyone this is msg 1"
+
+- name: printing msg-2
+  debug:
+    msg: "Hi everyone this is msg 2"
+
+- name: printing msg-3
+  debug:
+    msg: "Hi everyone this is msg 3"  
+
+- name: printing msg-4
+  debug:
+    msg: "Hi everyone this is msg 4"
