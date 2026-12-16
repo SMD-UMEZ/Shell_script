@@ -6,7 +6,7 @@
       state: present
   - name: removing existing code
     file:
-      path: /usr/share/nginx/html/*
+      path: /usr/share/nginx/html
       state: absent
   - name: removing existing code_ZIP
     file:
@@ -24,7 +24,7 @@
   - name: Unzip shipping application
     unarchive:
       src: /tmp/frontend.zip
-      dest: /usr/share/nginx/html/
+      dest: /usr/share/nginx/html
       remote_src: yes    
   # - name: creating frontend_conf
   #   template:
