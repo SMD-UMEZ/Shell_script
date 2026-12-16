@@ -1,4 +1,7 @@
 - name: this is import role
-  # import_role:
-  include_role:
+  import_role:
+  #include_role:
     name: common
+  tags:
+  - Hi 
+  when: os == "redhat" 
