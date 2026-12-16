@@ -24,7 +24,7 @@
   - name: Unzip shipping application
     unarchive:
       src: /tmp/frontend.zip
-      dest: /usr/share/nginx/html
+      dest: /usr/share/nginx/html/
       remote_src: yes    
   # - name: creating frontend_conf
   #   template:
