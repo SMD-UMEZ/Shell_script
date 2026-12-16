@@ -10,7 +10,7 @@
   debug:
     msg: "Hi everyone this is msg 3"  
 
-- name: set-facts # overridng the vars
+- name: change facts # overridng the vars
   set-fact:
     os: "debian"
 
