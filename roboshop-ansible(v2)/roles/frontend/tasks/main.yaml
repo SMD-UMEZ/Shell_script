@@ -26,8 +26,13 @@
       src: /tmp/frontend.zip
       dest: /usr/share/nginx/html/
       remote_src: yes    
-  - name: creating frontend_conf
+  # - name: creating frontend_conf
+  #   template:
+  #       src: nginx.conf.j2
+  #       dest: /etc/nginx/nginx.conf
+  #   notify: restarting and enabling 
+  - name: Copy nginx configuration
     template:
-        src: nginx.conf.j2
-        dest: /etc/nginx/nginx.conf
-    notify: restarting and enabling        
+     src: nginx.conf.j2
+     dest: /etc/nginx/nginx.conf
+    notify: restarting and enabling         
