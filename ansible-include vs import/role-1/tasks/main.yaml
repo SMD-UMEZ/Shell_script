@@ -3,5 +3,5 @@
   include_role:
     name: common
   tags:
-  - Hi 
+   - Hi 
   when: os == "RedHat" 
