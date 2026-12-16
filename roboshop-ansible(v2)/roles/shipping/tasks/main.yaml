@@ -53,8 +53,8 @@
         state: import
         target: "{{item}}"
         login_host: "{{ MYSQL_HOST }}"
-        login_user: "{{mysql_root_user_name}}"
-        login_password: "{{mysql_root_user_password}}"
+        login_user: "{{ mysql_root_user_name }}"
+        login_password: "{{ mysql_root_user_password }}"
     loop:
     - /app/db/app-user.sql
     - /app/db/master-data.sql
