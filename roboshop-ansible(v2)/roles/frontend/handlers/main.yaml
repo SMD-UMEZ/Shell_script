@@ -1,0 +1,5 @@
+- name: restarting and enabling
+  service:
+    name: nginx
+    state: restarted
+    enabled: yes
