@@ -40,18 +40,18 @@
       dest: /tmp/catalogue.zip
 
   - name: Unzip catalogue application
-    ansible.builtin.unarchive:
+    unarchive:
       src: /tmp/catalogue.zip
       dest: /app
       remote_src: yes
 
   - name: Install project dependencies
-    ansible.builtin.command: npm install
+    command: npm install
     args:
       chdir: /app
 
   - name: Copying service file
-    ansible.builtin.template:
+    template:
       src: catalogue.service.j2
       dest: /etc/systemd/system/catalogue.service
 
@@ -68,8 +68,6 @@
   - name: Check catalogue schema exist or not
     shell: mongosh --host "{{ MONGODB_HOST }}" --eval 'db.getMongo().getDBNames().indexOf("catalogue")'
     register: catalogue_output
-    tags:
-    - mongodb
 
   # - name: printing catalogue ouput 
   #   debug:
@@ -80,15 +78,11 @@
   - name: load catalogue_schema
     shell: mongosh --host "{{ MONGODB_HOST }}" </app/db/master-data.js
     when: catalogue_output.stdout | int < 0
-    tags:
-    - mongodb
 
   - name: Reload systemd daemon to pick up new or changed unit files
     ansible.builtin.systemd_service:
       name: catalogue
-      daemon_reload: true  
-    tags:
-    - mongodb  
+      daemon_reload: true
 
   - name: staring and enabling services
     service:

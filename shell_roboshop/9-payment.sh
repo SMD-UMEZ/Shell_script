@@ -47,7 +47,7 @@ rm -rf /app
     cd /app 
     unzip /tmp/payment.zip &>> $LOG_FILE
     pip3 install -r requirements.txt &>> $LOG_FILE
-    Valid $? "Unzipping code and installing dependencies"
+    Valid $? "installing dependencies"
 
  rm -rf /etc/systemd/system/payment.service
 
