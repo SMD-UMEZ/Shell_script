@@ -20,7 +20,7 @@
   - name: systemd_file
     import_role:
      name: common
-     tasks_from: systemd_setup
+     tasks_from: systemd-setup
 
   - name: staring and enabling services
     service:
