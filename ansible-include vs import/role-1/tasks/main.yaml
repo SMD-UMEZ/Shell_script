@@ -4,4 +4,4 @@
     name: common
   tags:
   - Hi 
-  when: os == "redhat" 
+  when: os == "RedHat" 
