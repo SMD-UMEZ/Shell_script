@@ -56,9 +56,10 @@
         login_user: "{{ mysql_root_user_name }}"
         login_password: "{{ mysql_root_user_password }}"
     loop:
+    - /app/db/schema.sql
     - /app/db/app-user.sql
     - /app/db/master-data.sql
-    - /app/db/schema.sql
+    
 
   - name: Reload systemd daemon to pick up new or changed unit files
     ansible.builtin.systemd_service:
