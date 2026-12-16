@@ -9,6 +9,9 @@
 - name: printing msg-3
   debug:
     msg: "Hi everyone this is msg 3"  
+- name: set-facts # overridng the vars
+  set-fact:
+    os: debian
 
 - name: printing msg-4
   debug:
