@@ -30,5 +30,4 @@
     template:
         src: nginx.conf.j2
         dest: /etc/nginx/nginx.conf
-    
-    notify: restarting and enabling         
+    notify: restarting and enabling        
