@@ -3,21 +3,20 @@
       name: common
       tasks_from: app_setup
 
-
-  - name: nodejs
+  - name: app_installation
     import_role:
       name: common
       tasks_from: nodejs
 
-  - name: systemd
+  - name: systemd_setup
     import_role:
-     name: common 
-     tasks_from: systemd_setup
-    
+      name: common
+      tasks_from: systemd_setup
+      
   - name: staring and enabling services
     service:
       name: user
       state: restarted
-      enabled: yes       
+      enabled: yes         
 
              
